@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Messenger</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="authPage" class="auth-page">
+        <div class="auth-container glass">
+            <div class="auth-header">
+                <div class="logo-animated">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 24 24'%3E%3Cpath fill='%234A76A8' d='M12 2C6.477 2 2 6.477 2 12c0 5.523 4.477 10 10 10s10-4.477 10-10c0-5.523-4.477-10-10-10zm3.6 14.6c-.2.2-.5.2-.8.2-.3 0-.6-.1-.8-.3l-2.5-2.5-2.5 2.5c-.2.2-.5.3-.8.3-.3 0-.6-.1-.8-.3-.4-.4-.4-1 0-1.4l2.5-2.5-2.5-2.5c-.4-.4-.4-1 0-1.4s1-.4 1.4 0l2.5 2.5 2.5-2.5c.4-.4 1-.4 1.4 0s.4 1 0 1.4l-2.5 2.5 2.5 2.5c.4.4.4 1 0 1.4z'/%3E%3C/svg%3E" alt="Logo">
+                </div>
+                <h1>Global Messenger</h1>
+                <p class="auth-subtitle">Общайся с миром</p>
+            </div>
+            
+            <div class="auth-tabs glass-tabs">
+                <button class="auth-tab active" data-tab="login"><i class="fas fa-sign-in-alt"></i> Вход</button>
+                <button class="auth-tab" data-tab="register"><i class="fas fa-user-plus"></i> Регистрация</button>
+            </div>
+            
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group floating">
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="loginUsername" placeholder=" " required>
+                        <label>Имя пользователя</label>
+                    </div>
+                </div>
+                <div class="form-group floating">
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder=" " required>
+                        <label>Пароль</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-glow"><i class="fas fa-arrow-right"></i> Войти</button>
+                <div class="auth-links"><a href="#" onclick="alert('Свяжитесь с администратором')">Забыли пароль?</a></div>
+            </form>
+            
+            <form id="registerForm" class="auth-form">
+                <div class="form-group floating">
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="regUsername" placeholder=" " required minlength="3">
+                        <label>Имя пользователя</label>
+                    </div>
+                    <small class="form-hint">Только латиница, цифры и подчеркивание</small>
+                </div>
+                <div class="form-group floating">
+                    <div class="input-icon">
+                        <i class="fas fa-user-tag"></i>
+                        <input type="text" id="regDisplayName" placeholder=" ">
+                        <label>Отображаемое имя</label>
+                    </div>
+                </div>
+                <div class="form-group floating">
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="regPassword" placeholder=" " required minlength="3">
+                        <label>Пароль</label>
+                    </div>
+                    <div class="password-strength"><div class="bar"></div></div>
+                    <div class="password-strength-text"></div>
+                </div>
+                <div class="form-group floating">
+                    <div class="input-icon">
+                        <i class="fas fa-check-circle"></i>
+                        <input type="password" id="regPasswordConfirm" placeholder=" " required>
+                        <label>Подтвердите пароль</label>
+                    </div>
+                    <small class="form-hint">Повторите пароль</small>
+                </div>
+                <div id="registerStatus" class="register-status"></div>
+                <button type="submit" class="btn btn-success btn-block btn-glow"><i class="fas fa-user-plus"></i> Зарегистрироваться</button>
+                <div class="auth-divider">
+                    <span>Уже есть аккаунт?</span>
+                    <button type="button" class="btn-link" data-tab="login">Войти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="app" style="display: none;">
+        <div class="top-bar glass">
+            <div class="top-bar-left">
+                <div class="logo">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFFFFF' d='M12 2C6.477 2 2 6.477 2 12c0 5.523 4.477 10 10 10s10-4.477 10-10c0-5.523-4.477-10-10-10zm3.6 14.6c-.2.2-.5.2-.8.2-.3 0-.6-.1-.8-.3l-2.5-2.5-2.5 2.5c-.2.2-.5.3-.8.3-.3 0-.6-.1-.8-.3-.4-.4-.4-1 0-1.4l2.5-2.5-2.5-2.5c-.4-.4-.4-1 0-1.4s1-.4 1.4 0l2.5 2.5 2.5-2.5c.4-.4 1-.4 1.4 0s.4 1 0 1.4l-2.5 2.5 2.5 2.5c.4.4.4 1 0 1.4z'/%3E%3C/svg%3E" alt="GM">
+                    <span>Global Messenger</span>
+                </div>
+            </div>
+            <div class="top-bar-center">
+                <div class="search-box glass">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Поиск пользователей...">
+                </div>
+            </div>
+            <div class="top-bar-right">
+                <span class="online-count" id="onlineCount">🟢 0 онлайн</span>
+                <button class="top-bar-btn" id="settingsBtn" title="Настройки"><i class="fas fa-cog"></i></button>
+                <div class="user-menu">
+                    <img id="userAvatar" src="" alt="Avatar" class="user-avatar-mini">
+                    <span id="currentUserDisplay">User</span>
+                    <button class="top-bar-btn" id="logoutBtn" title="Выйти"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar glass">
+                <div class="sidebar-menu">
+                    <button class="sidebar-menu-item active" data-tab="friends"><i class="fas fa-users"></i><span>Друзья</span><span class="badge" id="friendsBadge">0</span></button>
+                    <button class="sidebar-menu-item" data-tab="groups"><i class="fas fa-users-cog"></i><span>Группы</span><span class="badge" id="groupsBadge">0</span></button>
+                    <button class="sidebar-menu-item" data-tab="channels"><i class="fas fa-bullhorn"></i><span>Каналы</span><span class="badge" id="channelsBadge">0</span></button>
+                </div>
+                
+                <div id="friendsTab" class="sidebar-content active">
+                    <div class="sidebar-header"><h3><i class="fas fa-user-friends"></i> Мои друзья</h3></div>
+                    <div class="friend-input">
+                        <input type="text" id="friendNameInput" placeholder="Имя пользователя...">
+                        <button class="btn-add pulse" id="addFriendBtn" title="Добавить друга"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div class="friends-list" id="friendsList"></div>
+                </div>
+                
+                <div id="groupsTab" class="sidebar-content">
+                    <div class="sidebar-header"><h3><i class="fas fa-users-cog"></i> Мои группы</h3></div>
+                    <div class="friend-input">
+                        <input type="text" id="groupNameInput" placeholder="Название группы...">
+                        <button class="btn-add pulse" id="createGroupBtn" title="Создать группу"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div class="friends-list" id="groupsList"></div>
+                </div>
+                
+                <div id="channelsTab" class="sidebar-content">
+                    <div class="sidebar-header"><h3><i class="fas fa-bullhorn"></i> Каналы</h3></div>
+                    <div class="friend-input">
+                        <input type="text" id="channelNameInput" placeholder="Название канала...">
+                        <button class="btn-add pulse" id="createChannelBtn" title="Создать канал"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div class="friends-list" id="channelsList"></div>
+                </div>
+            </div>
+
+            <div class="chat-area glass">
+                <div class="chat-header glass">
+                    <div class="chat-user-info">
+                        <div class="avatar-wrapper">
+                            <img id="chatAvatar" src="" alt="Chat" class="chat-avatar">
+                            <span class="online-dot" id="onlineDot"></span>
+                        </div>
+                        <div>
+                            <div class="chat-user" id="chatUser">Выберите диалог</div>
+                            <div class="chat-status" id="chatStatus">В сети</div>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="chat-action-btn members-btn" id="membersBtn" title="Участники"><i class="fas fa-users"></i></button>
+                        <button class="chat-action-btn" id="audioCallBtn" title="Аудиозвонок"><i class="fas fa-phone"></i></button>
+                        <button class="chat-action-btn" id="videoCallBtn" title="Видеозвонок"><i class="fas fa-video"></i></button>
+                        <button class="chat-action-btn" id="moreActionsBtn" title="Действия"><i class="fas fa-ellipsis-v"></i></button>
+                    </div>
+                </div>
+                
+                <div class="messages" id="messagesContainer">
+                    <div class="empty-chat">
+                        <div class="empty-icon"><i class="fas fa-comments"></i></div>
+                        <h3>Выберите диалог</h3>
+                        <p>Начните общение с другом, группой или канале</p>
+                    </div>
+                </div>
+                
+                <div class="message-input-area glass">
+                    <button class="attach-btn" title="Прикрепить файл"><i class="fas fa-paperclip"></i></button>
+                    <input type="text" id="messageInput" placeholder="Сообщение...">
+                    <button class="emoji-btn" title="Добавить эмодзи"><i class="fas fa-smile"></i></button>
+                    <button id="sendMessageBtn" class="send-btn pulse"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="settingsModal" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2><i class="fas fa-cog"></i> Настройки</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h3>Фото профиля</h3>
+                    <div class="settings-avatar">
+                        <div class="avatar-upload">
+                            <img id="settingsAvatar" src="" alt="Avatar" class="settings-avatar-img">
+                            <div class="avatar-upload-overlay" id="changeAvatarBtn"><i class="fas fa-camera"></i></div>
+                        </div>
+                        <input type="file" id="avatarInput" accept="image/*" style="display:none">
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Основная информация</h3>
+                    <div class="settings-field">
+                        <label>Отображаемое имя</label>
+                        <input type="text" id="settingsDisplayName" class="settings-input">
+                    </div>
+                    <div class="settings-field">
+                        <label>Статус</label>
+                        <select id="settingsStatus" class="settings-input">
+                            <option value="online">🟢 Онлайн</option>
+                            <option value="away">🟡 Отошел</option>
+                            <option value="busy">🔴 Занят</option>
+                            <option value="offline">⚫ Не в сети</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Безопасность</h3>
+                    <div class="settings-field">
+                        <label>Новый пароль</label>
+                        <input type="password" id="settingsNewPassword" class="settings-input" placeholder="Оставьте пустым">
+                    </div>
+                    <div class="settings-field">
+                        <label>Подтверждение пароля</label>
+                        <input type="password" id="settingsConfirmPassword" class="settings-input" placeholder="Подтвердите пароль">
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block btn-glow" id="saveSettingsBtn"><i class="fas fa-save"></i> Сохранить изменения</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="membersModal" class="modal">
+        <div class="modal-content glass" style="max-width: 450px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-users"></i> <span id="membersModalTitle">Участники</span></h2>
+                <span class="close" id="membersModalClose">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="members-stats">
+                    <span>Всего: <strong id="membersCount">0</strong></span>
+                    <span>Онлайн: <strong id="membersOnline">0</strong></span>
+                </div>
+                <div class="members-search">
+                    <input type="text" id="membersSearchInput" placeholder="Поиск участников..." class="settings-input">
+                </div>
+                <div id="membersListContainer" style="max-height: 400px; overflow-y: auto; margin-top: 15px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="groupModal" class="modal">
+        <div class="modal-content glass" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-users-cog"></i> Управление группой</h2>
+                <span class="close" id="groupModalClose">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="settings-field">
+                    <label>Название группы</label>
+                    <input type="text" id="groupEditName" class="settings-input">
+                </div>
+                <div class="settings-field">
+                    <label>Участники</label>
+                    <div id="groupMembersList" style="max-height: 200px; overflow-y: auto;"></div>
+                </div>
+                <div class="settings-field">
+                    <label>Добавить участника</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="groupAddMember" class="settings-input" placeholder="Имя пользователя">
+                        <button class="btn btn-primary" id="groupAddMemberBtn">+</button>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button class="btn btn-success" id="groupSaveBtn"><i class="fas fa-save"></i> Сохранить</button>
+                    <button class="btn btn-danger" id="groupDeleteBtn"><i class="fas fa-trash"></i> Удалить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="call-overlay" id="callOverlay">
+        <div class="call-header">
+            <div class="call-user-info">
+                <img id="callAvatar" src="" alt="Call" class="call-avatar">
+                <div>
+                    <div class="call-user-name" id="callUserName">Собеседник</div>
+                    <div class="call-status" id="callStatus">Соединение...</div>
+                </div>
+            </div>
+            <button class="call-close" id="callCloseBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="call-container">
+            <div class="video-box remote-video">
+                <video id="remoteVideo" autoplay></video>
+                <div class="video-label">Собеседник</div>
+            </div>
+            <div class="video-box local-video">
+                <video id="localVideo" autoplay muted></video>
+                <div class="video-label">Вы</div>
+            </div>
+        </div>
+        <div class="call-controls">
+            <button id="toggleMicBtn" class="call-control-btn" title="Микрофон"><i class="fas fa-microphone"></i></button>
+            <button id="toggleCameraBtn" class="call-control-btn" title="Камера"><i class="fas fa-video"></i></button>
+            <button class="call-control-btn" id="shareScreenBtn" title="Демонстрация экрана"><i class="fas fa-desktop"></i></button>
+            <button class="call-control-btn hangup" id="hangupBtn" title="Завершить"><i class="fas fa-phone-slash"></i></button>
+        </div>
+        <div class="call-participants" id="callParticipants">
+            <span class="participant">👤 Вы</span>
+            <span class="participant" id="callParticipantName">👤 Собеседник</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
